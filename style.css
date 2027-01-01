@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f5f7, #16181d);
+  --card: light-dark(#fff, #22252c);
+  --ink: light-dark(#1b1e24, #eceef2);
+  --soft: light-dark(#596070, #a5acba);
+  --line: light-dark(#ccd1da, #444a57);
+  --go: light-dark(#1d5fd1, #78a9ff);
+  --on-go: light-dark(#fff, #10131a);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1.05rem/1.5 system-ui,
+    sans-serif;
+}
+body.drop {
+  outline: 4px dashed var(--go);
+  outline-offset: -8px;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+#status {
+  margin: 0 0 1rem;
+  color: var(--soft);
+}
+section,
+#items li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+section p {
+  margin: 0.4rem 0;
+}
+#words {
+  font-size: 1.6rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#qr {
+  display: block;
+  width: 190px;
+  height: 190px;
+  margin: 0.6rem 0 1rem;
+  image-rendering: pixelated;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+form {
+  margin-top: 1.2rem;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  background: var(--card);
+}
+button,
+.save {
+  min-height: 44px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.main,
+.save {
+  background: var(--go);
+  border-color: var(--go);
+  color: var(--on-go);
+  font-weight: 600;
+}
+.save {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--go);
+  outline-offset: 2px;
+}
+input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+textarea {
+  width: 100%;
+  margin-bottom: 0.6rem;
+  resize: vertical;
+}
+.hint {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+#items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#items b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#items pre {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0.4rem 0 0.8rem;
+}
+#items progress {
+  width: 100%;
+}

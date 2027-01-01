@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Only this page's own scripts run, and it only talks to the PeerJS matchmaker. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Share Files</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📤</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Share Files</h1>
+      <p id="status" role="status">Getting ready…</p>
+
+      <section id="pair">
+        <h2>On your other device</h2>
+        <p>Open this page and type these words, or scan the code.</p>
+        <p id="words"></p>
+        <canvas id="qr" role="img" aria-label="Code to scan with the other device"></canvas>
+        <button id="copyLink" disabled>Copy link</button>
+        <form id="join">
+          <label for="code">Or type the words from the other device</label>
+          <div class="row">
+            <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="three words" />
+            <button>Connect</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="ask" hidden>
+        <h2>Connect to this device?</h2>
+        <p id="who"></p>
+        <div class="row">
+          <button id="yes" class="main">Yes, connect</button>
+          <button id="no">No</button>
+        </div>
+      </section>
+
+      <section id="share" hidden>
+        <label for="text">Text to send</label>
+        <textarea id="text" rows="4" placeholder="Type or paste here"></textarea>
+        <div class="row">
+          <button id="send" class="main">Send text</button>
+          <button id="pick">Choose files</button>
+          <input id="files" type="file" multiple hidden />
+          <button id="bye">Disconnect</button>
+        </div>
+        <p class="hint">You can also drop files anywhere on this page.</p>
+      </section>
+
+      <ul id="items" aria-label="Sent and received"></ul>
+      <p class="hint">Everything goes straight from one device to the other, encrypted. Keep both pages open. Nothing is stored online.</p>
+    </main>
+    <script src="lib/peerjs.min.js"></script>
+    <script src="qr.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
